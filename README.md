@@ -90,7 +90,7 @@ Response (abridged; values are illustrative composites of the fixtures used in t
   "special_grade_flags": { "c4": 0, "f5": 0, "inc": 0, "d": 0, "ud": 0 },
   "excluded_units": { "inc": 0, "d": 0, "ud": 0 },
   "warnings": [],
-  "breakdown": [{ "n": 1, "units": 3, "grade": "1.25", "grade_x_units": 3.75, "counted_in_gwa": true, "equivalency": "93.50%–96.49%" }],
+  "breakdown": [{ "n": 1, "units": 3, "grade": "1.25", "grade_x_units": 3.75, "counted_in_gwa": true, "equivalency": "94–96%" }],
   "honors_eligibility": {
     "latin_honors": { "level": "ok", "label": "Potentially Eligible – Cum Laude", "cumulative_gwa": 1.375, "honors": [...] },
     "gold_gear": { "level": "ok", "label": "Potentially Eligible – Dean's List", "combined_gwa": 1.35, "presidents_list": {...}, "deans_list": {...} }
@@ -139,10 +139,8 @@ These caveats apply identically to the site, the API, and the MCP tools (see `sh
 
 - **Gold Gear combined GWA:** implemented as (sum of semester GWA × units) ÷ total units, following the College of
   Education sample computation. Confirm with the Registrar whether a simple average is intended when units differ.
-- **Latin Honors individual-grade limits:** the site uses 2.00 / 2.25 / 2.50 (Summa / Magna / Cum). The Student Handbook
-  (Sec. Q, p. 21) says "at least a grade of 2.0" for all honors.
-- **Grade equivalency table:** the site uses 96.50–100% for 1.00, etc.; the handbook's table (Sec. K, p. 17) lists 97–100%,
-  94–96%, ... Confirm the current official table.
+- **Latin Honors individual-grade limit:** follows the Student Handbook (Sec. Q, p. 21): at least 2.00 in all subjects for all honors (and Gold Gear Awards).
+- **Grade equivalency table:** follows the handbook (Sec. K, p. 17): 97–100% for 1.00, 94–96% for 1.25, and so on.
 - Other Latin Honors requirements (75% of units, residency, 15 units per term) are shown as items to verify only.
 
 ## One-time setup for CI/CD

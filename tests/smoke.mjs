@@ -78,11 +78,11 @@ async function fillRows(page, id, rows, sem = false) {
   ok(gold.includes('1.35'), 'Gold Gear sample computation gives combined GWA 1.35');
   ok(gold.includes("Potentially Eligible"), 'Gold Gear sample is potentially eligible for an award');
 
-  // 5. Latin Honors fallback: GWA ~1.38 with a 2.50 grade -> Cum Laude
-  await fillRows(page, 'lat', [[3,'1.00'],[3,'1.25'],[3,'1.25'],[3,'1.50'],[3,'1.25'],[3,'1.00'],[3,'2.50'],[3,'1.25']], true);
+  // 5. Latin Honors: GWA 1.6875, no grade above 2.00 -> Cum Laude
+  await fillRows(page, 'lat', [[3,'1.75'],[3,'1.75'],[3,'1.75'],[3,'1.75'],[3,'1.75'],[3,'1.75'],[3,'1.75'],[3,'1.25']], true);
   await page.click('#latCalc');
   const latin = await page.innerText('#latOut');
-  ok(latin.includes('Potentially Eligible – Cum Laude'), 'Latin: 2.50 grade drops Magna to Cum Laude');
+  ok(latin.includes('Potentially Eligible – Cum Laude'), 'Latin: GWA 1.6875 with no grade above 2.00 is Cum Laude');
 
   // 6. Persistence across reload + dark mode
   await page.click('#themeBtn');
@@ -108,18 +108,17 @@ async function fillRows(page, id, rows, sem = false) {
   ok(out.includes('1.44'), 'planner shows projected term GWA 1.44');
   ok(out.includes('12'), 'planner shows 12 planned units');
   ok(out.includes('below 15'), 'planner warns about a sub-15-unit term load');
-  ok(out.includes("President's List / Summa Cum Laude grade limits"), 'planner reports the grade-limit ceiling');
+  ok(out.includes("President's List / Latin Honors grade limit"), 'planner reports the grade-limit ceiling');
   ok((await page.$$eval('#planOut tbody tr', r => r.length)) === 3, 'trajectory table has one row per projected term');
   ok(out.includes('Magna Cum Laude'), 'trajectory projects Magna Cum Laude for GWA 1.4375');
 
-  // Individual-grade caps: a planned 2.50 blocks President's/Summa and Magna
+  // Individual-grade floor: a planned 2.50 blocks every Latin honor and Gold Gear
   await page.click('[data-clear=planner]');
   await fillRows(page, 'planRows', [[3, '2.50']]);
   await page.click('#planCalc');
   const out2 = await page.innerText('#planOut');
-  ok(out2.includes('individual-grade limit'), 'planner warns on individual-grade caps');
-  ok(out2.includes("President's List / Summa Cum Laude"), 'planner names the honors blocked by the grade');
-  ok(out2.includes('Cum Laude grade limit'), 'planner caps achievable honors at Cum Laude');
+  ok(out2.includes('individual-grade limit'), 'planner warns on the 2.00 individual-grade floor');
+  ok(out2.includes('No Latin Honors or Gold Gear'), 'planner blocks honors on a grade above 2.00');
 
   // Cumulative trajectory: 60 units @1.70, lowest grade 2.00, 15u @1.00 per term
   // term GWA 1.00; cumulative GWA falls to 1.35 after 4 terms -> Magna Cum Laude
