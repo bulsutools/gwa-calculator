@@ -49,7 +49,7 @@ ok(siteGwa4 === '1.4375' && api1.gwa === 1.4375, `GWA parity: site shows ${siteG
 ok(siteGwa2 === api1.gwa_display, `GWA display parity: site "${siteGwa2}" vs API "${api1.gwa_display}"`);
 
 // --- Scenario 2: Latin Honors (same fixture as smoke.mjs) ---
-const latGrades = ['1.00','1.25','1.25','1.50','1.25','1.00','2.50','1.25'].map(grade => ({ units: 3, grade }));
+const latGrades = ['1.75','1.75','1.75','1.75','1.75','1.75','1.75','1.25'].map(grade => ({ units: 3, grade }));
 await fillRows('lat', latGrades.map(g => [g.units, g.grade]), true);
 await page.click('#latCalc');
 const latText = await page.innerText('#latOut');

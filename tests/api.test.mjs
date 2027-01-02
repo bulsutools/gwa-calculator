@@ -18,9 +18,9 @@ const GWA_FIXTURE = [
  { units: 3, grade: '1.25' }, { units: 3, grade: '1.50' },
  { units: 3, grade: '1.75' }, { units: 3, grade: '1.25' },
 ];
-// Same as smoke.mjs section 5: lowest grade 2.50 drops Magna -> Cum Laude
+// Same as smoke.mjs section 5: GWA 1.6875, no grade above 2.00 -> Cum Laude
 const LATIN_FIXTURE = [
- '1.00','1.25','1.25','1.50','1.25','1.00','2.50','1.25',
+ '1.75','1.75','1.75','1.75','1.75','1.75','1.75','1.25',
 ].map(grade => ({ units: 3, grade }));
 // Same as smoke.mjs section 4: (1.42x26 + 1.28x26) / 52 = 1.35
 const GOLD = {
@@ -52,8 +52,13 @@ test('POST /api/gwa honors_eligibility matches site Latin Honors fixture', async
  assert.equal(latin.honors.length, 3);
  assert.equal(latin.honors[2].key, 'cum');
  assert.equal(latin.honors[2].level, 'ok');
- // GWA 33.0/24 = 1.375
- assert.equal(latin.cumulative_gwa, 1.375);
+ // GWA 13.5/8 = 1.6875
+ assert.equal(latin.cumulative_gwa, 1.6875);
+
+ // A 2.50 grade disqualifies every Latin honor under the 2.00 floor.
+ const blocked = await post('/api/gwa', { grades: ['1.00','1.25','1.25','1.50','1.25','1.00','2.50','1.25'].map(grade => ({ units: 3, grade })) });
+ const blockedBody = await blocked.json();
+ assert.equal(blockedBody.honors_eligibility.latin_honors.honors.every(h => h.level !== 'ok'), true);
 });
 
 test('POST /api/gwa gold object matches site Gold Gear fixture', async () => {
@@ -153,8 +158,8 @@ test('stats() matches site semantics', () => {
  assert.equal(s.min, 1.25);
  assert.equal(s.max, 1.75);
  const s2 = stats(validateGrades(LATIN_FIXTURE).recs);
- assert.equal(s2.maxRegular, 2.5);
+ assert.equal(s2.maxRegular, 1.75);
  const cats = assessLatin(s2);
  assert.equal(cats.find(c => c.k === 'cum').level, 'ok');
- assert.ok(LAT.every(c => typeof c.cap === 'number'));
+ assert.ok(LAT.every(c => c.cap === 2));
 });

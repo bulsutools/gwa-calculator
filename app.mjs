@@ -217,16 +217,13 @@ function runPlan(){
  const warns=[];
  if(s.totalUnits<15-1e-9)warns.push(`This term loads ${fu(s.totalUnits)} units. Gold Gear Awards and Latin Honors evaluations assume at least 15 units per term; verify exemptions with the registrar.`);
  if(s.flags.f5)warns.push('A failing grade (5.00) is planned; honors eligibility is not expected on these grades.');
- [['President\'s List / Summa Cum Laude',2.00],['Magna Cum Laude',2.25],['Cum Laude',2.50]].forEach(([nm,cap])=>{
-  const bad=R.recs.filter(r=>!SPECIAL.includes(r.grade)&&parseFloat(r.grade)>cap+1e-12);
-  if(bad.length)warns.push(`${bad.map(r=>`${subjLbl(r)} (${fu(r.units)} units at ${r.grade})`).join(', ')} exceed the ${cap.toFixed(2)} individual-grade limit for ${nm}.`);});
+ {const cap=2.00;const bad=R.recs.filter(r=>!SPECIAL.includes(r.grade)&&parseFloat(r.grade)>cap+1e-12);
+  if(bad.length)warns.push(`${bad.map(r=>`${subjLbl(r)} (${fu(r.units)} units at ${r.grade})`).join(', ')} exceed the ${cap.toFixed(2)} individual-grade limit for Latin honors and Gold Gear Awards.`);}
  if((s.gwa>1.2&&s.gwa<1.21)||(s.gwa>1.45&&s.gwa<1.46))warns.push(`Projected term GWA ${r4(s.gwa)} falls between published honor GWA ranges; verification needed.`);
  else if(s.gwa>1.75+1e-12)warns.push(`Projected term GWA ${r2(s.gwa)} is outside the Gold Gear GWA range (1.00-1.75).`);
  let best;
  if(s.flags.f5)best={l:'bad',t:'No honors expected (5.00 planned)'};
- else if(s.maxRegular<=2+1e-12)best={l:'ok',t:"President's List / Summa Cum Laude grade limits"};
- else if(s.maxRegular<=2.25+1e-12)best={l:'ok',t:'Magna Cum Laude grade limit'};
- else if(s.maxRegular<=2.5+1e-12)best={l:'warn',t:'Cum Laude grade limit'};
+ else if(s.maxRegular<=2+1e-12)best={l:'ok',t:"President's List / Latin Honors grade limit"};
  else best={l:'bad',t:'No Latin Honors or Gold Gear on planned grades'};
  if(s.totalUnits<15-1e-9)best.t+=', but units are below 15';
  const hasCum=nums.pCumGwa!==null;
@@ -302,7 +299,7 @@ function renderDash(){
  c+='</div>';
  $('dash').innerHTML=a+b+c;
 }
-const TG={pres:{name:"President's List",lo:1,hi:1.2,cap:2,t:'gold'},dean:{name:"Dean's List",lo:1.21,hi:1.75,cap:2,t:'gold'},summa:{name:'Summa Cum Laude',lo:1,hi:1.2,cap:2,t:'latin'},magna:{name:'Magna Cum Laude',lo:1,hi:1.45,cap:2.25,t:'latin'},cum:{name:'Cum Laude',lo:1,hi:1.75,cap:2.5,t:'latin'}};
+const TG={pres:{name:"President's List",lo:1,hi:1.2,cap:2,t:'gold'},dean:{name:"Dean's List",lo:1.21,hi:1.75,cap:2,t:'gold'},summa:{name:'Summa Cum Laude',lo:1,hi:1.2,cap:2,t:'latin'},magna:{name:'Magna Cum Laude',lo:1,hi:1.45,cap:2,t:'latin'},cum:{name:'Cum Laude',lo:1,hi:1.75,cap:2,t:'latin'}};
 function renderTarget(){
  const k=$('tSel').value,out=$('tOut');
  if(!k){out.innerHTML='<p class="muted">Select a target to compare it with your entered data.</p>';return;}

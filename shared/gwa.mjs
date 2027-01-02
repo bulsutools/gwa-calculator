@@ -3,14 +3,14 @@
 // from the original inline script; keep them in sync — tests/parity.mjs proves
 // the API matches the site calculator.
 //
-// Known caveats (README "Known open questions") apply here too: the Gold Gear
-// combined GWA is unit-weighted per the College of Education sample, Latin
-// Honors individual-grade limits are 2.00 / 2.25 / 2.50, and the percentage
-// equivalency table may differ from the current handbook.
+// Formulas follow the BulSU Undergraduate Student Manual (BOR Res. 85 s. 2016):
+// Latin Honors and Gold Gear both require at least 2.00 in every subject; the
+// percentage equivalency table is Section K. The Gold Gear combined GWA is
+// unit-weighted per the College of Education sample (see README).
 
 export const GRADES = ['1.00','1.25','1.50','1.75','2.00','2.25','2.50','2.75','3.00','4.00','5.00'];
 export const SPECIAL = ['INC','D','UD'];
-export const EQUIV = {'1.00':'96.50%–100%','1.25':'93.50%–96.49%','1.50':'90.50%–93.49%','1.75':'87.50%–90.49%','2.00':'84.50%–87.49%','2.25':'81.50%–84.49%','2.50':'78.50%–81.49%','2.75':'75.50%–78.49%','3.00':'75.00%–75.49%','4.00':'Conditional Passed','5.00':'Failed','INC':'Incomplete','D':'Officially Dropped','UD':'Unofficially Dropped / Failure Due to Absences'};
+export const EQUIV = {'1.00':'97–100%','1.25':'94–96%','1.50':'91–93%','1.75':'88–90%','2.00':'85–87%','2.25':'82–84%','2.50':'79–81%','2.75':'76–78%','3.00':'75% (Passed)','4.00':'Conditional Passed','5.00':'Failed','INC':'Incomplete','D':'Officially Dropped','UD':'Failure Due to Absences / Unofficially Dropped'};
 export const gl = g => g === 'UD' ? 'UD/FDA' : g;
 export const MSG = {
  c4:'Your academic record contains a Conditional Passed grade (4.00). Its final academic treatment must be verified with the university.',
@@ -83,7 +83,7 @@ export function assessGold(sA, sB, year, enr, cur) {
 }
 
 /* ---------- Latin Honors ---------- */
-export const LAT = [{ k: 'summa', name: 'Summa Cum Laude', lo: 1, hi: 1.2, cap: 2 }, { k: 'magna', name: 'Magna Cum Laude', lo: 1.21, hi: 1.45, cap: 2.25 }, { k: 'cum', name: 'Cum Laude', lo: 1.46, hi: 1.75, cap: 2.5 }];
+export const LAT = [{ k: 'summa', name: 'Summa Cum Laude', lo: 1, hi: 1.2, cap: 2 }, { k: 'magna', name: 'Magna Cum Laude', lo: 1.21, hi: 1.45, cap: 2 }, { k: 'cum', name: 'Cum Laude', lo: 1.46, hi: 1.75, cap: 2 }];
 export const latLbl = l => l === 'ok' ? 'Potentially Eligible' : l === 'warn' ? 'Requires Further Evaluation' : l === 'na' ? 'Already qualifies for a higher honor' : 'Not Eligible Based on Entered Grades';
 
 export function assessLatin(s) {
