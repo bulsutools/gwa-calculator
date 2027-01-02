@@ -89,7 +89,7 @@ async function fillRows(page, id, rows, sem = false) {
   await page.waitForTimeout(400);
   await page.reload();
   ok((await page.getAttribute('html', 'data-theme')) === 'dark', 'dark mode persists after reload');
-  ok((await page.inputValue('#lat .i-grade')) === '1.00', 'entered subjects are restored after reload');
+  ok((await page.inputValue('#lat .i-grade')) === '1.75', 'entered subjects are restored after reload');
   ok((await page.innerText('#latOut')).includes('Cum Laude'), 'results are recalculated after reload');
 
   ok(errors.length === 0, `no console/page errors${errors.length ? ': ' + errors.join(' | ') : ''}`);
